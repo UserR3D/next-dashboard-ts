@@ -32,3 +32,13 @@ body {
 	color: #fff;
 	gap: calc(var(--spacing) * 5);
 }
+
+button {
+	display: block;
+	cursor: pointer;
+}
+
+input {
+	display: block;
+	background-color: #fff;
+}

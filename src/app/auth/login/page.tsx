@@ -28,7 +28,10 @@ export default function Page() {
 
 	if (!session) {
 		return (
-			<form onSubmit={handleSubmit}>
+			<form
+				className="container-sm gap-4 p-4 bg-blue-500 grid place-items-center"
+				onSubmit={handleSubmit}
+			>
 				<label htmlFor="email">
 					Email address
 					<input
