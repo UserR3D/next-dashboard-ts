@@ -29,7 +29,7 @@ export default function Page() {
 	if (!session) {
 		return (
 			<form
-				className="container-sm gap-4 p-4 bg-blue-500 grid place-items-center"
+				className="container-sm gap-4 p-4 grid place-items-center"
 				onSubmit={handleSubmit}
 			>
 				<label htmlFor="email">
@@ -50,8 +50,11 @@ export default function Page() {
 						name="password"
 					/>
 				</label>
-				<button type="submit">Sign in with Email</button>
+				<button className="bg-black p-2" type="submit">
+					Sign in with Email
+				</button>
 				<button
+					className="bg-black p-2"
 					onClick={(e) => {
 						e.preventDefault();
 						signIn('github', { redirect: true, callbackUrl: '/' });
