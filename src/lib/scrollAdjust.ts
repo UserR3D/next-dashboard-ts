@@ -9,6 +9,14 @@ export class scrollAdjust {
 		this.reactElement = reactElement;
 	}
 
+	private isScrollInHalved(scrollElement: number, scrollHeightHalved: number) {
+ 			if (scrollElement < scrollHeightHalved) {
+			return true;
+		} else {
+			return false;
+		}
+  }
+
 	scrollToBottom() {
 		if (this.containerRef?.current) {
 			const container = this.containerRef.current;
@@ -23,14 +31,8 @@ export class scrollAdjust {
 		if (this.reactElement) {
 			const scrollElement = this.reactElement?.currentTarget.scrollTop;
 			const scrollHeightHalved =
-				this.reactElement?.currentTarget.clientHeight * 0.5;
-			if (scrollElement < scrollHeightHalved) {
-				return true;
-			} else {
-				return false;
-			}
-		} else {
-			return false;
+				this.reactElement?.currentTarget.clientHeight * 0.6;
+			return this.isScrollInHalved(scrollElement, scrollHeightHalved)
 		}
-	}
+  }
 }
