@@ -1,9 +1,11 @@
 'use client';
 import { signIn, useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import React from 'react';
 
 export default function Page() {
 	const { data: session } = useSession();
+	const router = useRouter();
 
 	const [email, setEmail] = React.useState('');
 	const [password, setPassword] = React.useState('');
@@ -14,11 +16,13 @@ export default function Page() {
 		const result = await signIn('credentials', {
 			email,
 			password,
-			redirect: true,
-			callbackUrl: '/',
+			redirect: false,
 		});
 		if (result?.error) {
 			setError(result.error);
+		}
+		if (result?.ok) {
+			router.push('/');
 		}
 	}
 
