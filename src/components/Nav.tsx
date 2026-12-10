@@ -17,7 +17,7 @@ export const Nav = () => {
 						<Link href={'/auth/register'}>Register</Link>
 					</li>
 					<li>
-						<Link href={'/auth/login'}>Login</Link>
+						<Link href={'/login'}>Login</Link>
 					</li>
 				</ul>
 			) : (

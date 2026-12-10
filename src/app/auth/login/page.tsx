@@ -21,9 +21,6 @@ export default function Page() {
 		if (result?.error) {
 			setError(result.error);
 		}
-		if (result?.ok) {
-			router.push('/');
-		}
 	}
 
 	if (session) {

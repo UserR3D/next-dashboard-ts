@@ -21,7 +21,9 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
 	children,
+	modal,
 }: Readonly<{
+	modal: React.ReactNode;
 	children: React.ReactNode;
 }>) {
 	return (
@@ -31,7 +33,8 @@ export default async function RootLayout({
 			>
 				<NextAuthProvider>
 					<Header />
-					{children}
+					<div>{modal}</div>
+					<main>{children}</main>
 				</NextAuthProvider>
 			</body>
 		</html>
