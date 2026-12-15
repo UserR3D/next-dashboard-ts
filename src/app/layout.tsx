@@ -33,7 +33,7 @@ export default async function RootLayout({
 			>
 				<NextAuthProvider>
 					<Header />
-					<div>{modal}</div>
+					{modal}
 					<main>{children}</main>
 				</NextAuthProvider>
 			</body>

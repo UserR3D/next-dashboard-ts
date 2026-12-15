@@ -1,6 +1,6 @@
 'use server';
 
-import { RealTimeChat } from '@/components/RealTimeChat';
+import { RealTimeChat } from '@/app/hooks/RealTimeChat';
 import Link from 'next/link';
 
 export default async function Home() {

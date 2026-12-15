@@ -1,11 +1,9 @@
 'use client';
 import { signIn, useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
 import React from 'react';
 
 export default function Page() {
 	const { data: session } = useSession();
-	const router = useRouter();
 
 	const [email, setEmail] = React.useState('');
 	const [password, setPassword] = React.useState('');
