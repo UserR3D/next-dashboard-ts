@@ -21,7 +21,7 @@ export function Modal({ children }: { children: React.ReactNode }) {
 	}, [ref, router]);
 
 	return (
-		<div className=" animate-fade fixed inset-0 flex items-center justify-center z-50">
+		<div className=" fade-in fixed inset-0 flex items-center justify-center z-50">
 			<div
 				ref={ref}
 				className="shadow-red-800  bg-red-600 rounded-lg shadow-lg max-w-md w-full p-6 relative"

@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/client';
+import { createClient } from '@/config/supabase/client';
 import React from 'react';
 
 const EVENT_MESSAGE_TYPE = 'message';

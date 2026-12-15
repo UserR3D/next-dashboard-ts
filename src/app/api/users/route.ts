@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { serviceAddUser, serviceGetUsers } from '../services/serviceUser';
+import { serviceAddUser, serviceGetUsers } from '../../services/serviceUser';
 import { handleServer } from '@/lib/serverHandling';
 
 export async function GET() {

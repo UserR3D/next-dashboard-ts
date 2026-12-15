@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/config/prisma';
 import { handleServer } from '@/lib/serverHandling';
 import bcrypt from 'bcryptjs';
 

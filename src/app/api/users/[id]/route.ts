@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { serviceDelete, serviceUpdate } from '../../services/serviceUser';
+import { serviceDelete, serviceUpdate } from '../../../services/serviceUser';
 import bcrypt from 'bcryptjs';
 import { handleServer } from '@/lib/serverHandling';
 

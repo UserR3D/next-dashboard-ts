@@ -1,7 +1,7 @@
-import { authOptions } from '@/lib/auth';
+import { authOptions } from '@/config/auth';
 import { getServerSession } from 'next-auth';
 import { NextRequest } from 'next/server';
-import { serviceMessage } from '../services/serviceMessage';
+import { serviceMessage } from '../../services/serviceMessage';
 import { handleServer } from '@/lib/serverHandling';
 
 export async function POST(request: NextRequest) {

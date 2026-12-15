@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/config/prisma';
 import { UploadApiResponse } from 'cloudinary';
 import { Session } from 'next-auth';
 

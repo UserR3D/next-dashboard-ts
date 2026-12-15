@@ -1,5 +1,5 @@
 import React from 'react';
-import { createClient } from '@/lib/supabase/client';
+import { createClient } from '@/config/supabase/client';
 
 const supabase = createClient();
 export const useQueryData = () => {
