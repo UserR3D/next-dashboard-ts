@@ -1,7 +1,9 @@
 'use client';
 import { signIn } from 'next-auth/react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import { Button } from './ui/Button';
 
 export const Login = () => {
 	const router = useRouter();
@@ -26,7 +28,8 @@ export const Login = () => {
 	}
 
 	return (
-		<form onSubmit={handleSubmit}>
+		<form className="grid gap-2.5 justify-center" onSubmit={handleSubmit}>
+			<Image src={'/favicon.ico'} width={200} height={200} alt="logo" />
 			<label htmlFor="email">
 				Email address
 				<input
@@ -45,18 +48,27 @@ export const Login = () => {
 					name="password"
 				/>
 			</label>
-			<button className="p-2" type="submit">
-				Sign in with Email
-			</button>
-			<button
-				className="p-2"
-				onClick={(e) => {
+			<Button
+				type={'submit'}
+				p="p-2"
+				color="text-white"
+				bg="bg-[#0B0D0B]"
+				hover="hover:bg-[#191B1C]"
+			>
+				Sign in with Credentials
+			</Button>
+			<Button
+				p="p-2"
+				color="text-white"
+				bg="bg-[#0B0D0B]"
+				hover="hover:bg-[#191B1C]"
+				handleClick={(e) => {
 					e.preventDefault();
-					signIn('github', { redirect: true, callbackUrl: '/' });
+					signIn('github', { callbackUrl: '/' });
 				}}
 			>
 				Sign with Github
-			</button>
+			</Button>
 			{error && <p className="text-red-500">{error}</p>}
 		</form>
 	);

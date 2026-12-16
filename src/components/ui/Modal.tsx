@@ -21,15 +21,15 @@ export function Modal({ children }: { children: React.ReactNode }) {
 	}, [ref, router]);
 
 	return (
-		<div className=" fade-in fixed inset-0 flex items-center justify-center z-50">
+		<div className="fixed inset-0 flex items-center justify-center z-50">
 			<div
 				ref={ref}
-				className="shadow-red-800  bg-red-600 rounded-lg shadow-lg max-w-md w-full p-6 relative"
+				className="shadow-[#4A4A51]  bg-[#9BA3A8] rounded-lg shadow-lg max-w-md w-full p-6 relative"
 			>
 				<button
 					onClick={() => router.back()}
 					aria-label="Close"
-					className="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+					className="absolute top-2 right-2  hover:text-gray-600"
 				>
 					✖
 				</button>
