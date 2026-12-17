@@ -64,7 +64,8 @@ export const Login = () => {
 				hover="hover:bg-[#191B1C]"
 				handleClick={(e) => {
 					e.preventDefault();
-					signIn('github', { callbackUrl: '/' });
+					router.back();
+					signIn('github', { redirect: true, callbackUrl: '/dashboard' });
 				}}
 			>
 				Sign with Github
