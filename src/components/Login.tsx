@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { Button } from './ui/Button';
+import { Input } from './ui/Input';
 
 export const Login = () => {
 	const router = useRouter();
@@ -30,30 +31,23 @@ export const Login = () => {
 	return (
 		<form className="grid gap-2.5 justify-center" onSubmit={handleSubmit}>
 			<Image src={'/favicon.ico'} width={200} height={200} alt="logo" />
-			<label htmlFor="email">
-				Email address
-				<input
-					onChange={(e) => setEmail(e.target.value)}
-					type="email"
-					id="email"
-					name="email"
-				/>
-			</label>
-			<label htmlFor="password">
+			<Input type="email" id="email" name="email" setInput={setEmail}>
+				Email Address
+			</Input>
+			<Input
+				type="password"
+				id="password"
+				name="password"
+				setInput={setPassword}
+			>
 				Password
-				<input
-					onChange={(e) => setPassword(e.target.value)}
-					type="password"
-					id="password"
-					name="password"
-				/>
-			</label>
+			</Input>
 			<Button
 				type={'submit'}
 				p="p-2"
 				color="text-white"
 				bg="bg-[#0B0D0B]"
-				hover="hover:bg-[#191B1C]"
+				hover="hover:text-amber-500"
 			>
 				Sign in with Credentials
 			</Button>
@@ -61,7 +55,7 @@ export const Login = () => {
 				p="p-2"
 				color="text-white"
 				bg="bg-[#0B0D0B]"
-				hover="hover:bg-[#191B1C]"
+				hover="hover:text-amber-500"
 				handleClick={(e) => {
 					e.preventDefault();
 					router.back();

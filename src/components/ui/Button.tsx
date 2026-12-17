@@ -13,7 +13,7 @@ export const Button = ({
 	bg?: string;
 	color?: string;
 	border?: string;
-	hover?: string;
+	hover?: undefined | string;
 	type?: 'submit' | 'reset' | 'button' | undefined;
 	handleClick?: React.MouseEventHandler<HTMLButtonElement>;
 }) => {
@@ -21,7 +21,7 @@ export const Button = ({
 		<button
 			onClick={handleClick}
 			type={type}
-			className={`${p} ${bg} ${color} ${border} ${hover} transition`}
+			className={`${p} ${bg} ${color} ${border} ${hover}  hover:hover:bg-[#191B1C] hover:ring-3 ring-1 transition rounded-lg`}
 		>
 			{children}
 		</button>
