@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 
@@ -22,8 +23,9 @@ export function Modal({ children }: { children: React.ReactNode }) {
 		<div className="fixed inset-0 flex items-center justify-center z-50">
 			<div
 				ref={ref}
-				className=" shadow-[#2b2d42] shadow-lg bg-[#212529] rounded-lg max-w-md w-full p-6 relative hover:ring-2 transition"
+				className="grid justify-center  shadow-[#2b2d42] shadow-lg bg-[#212529] rounded-lg max-w-md w-full p-6 relative hover:ring-2 transition"
 			>
+				<Image src={'/favicon.ico'} width={200} height={200} alt="logo" />
 				<button
 					onClick={() => router.back()}
 					aria-label="Close"

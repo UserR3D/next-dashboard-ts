@@ -21,7 +21,7 @@ export const Button = ({
 		<button
 			onClick={handleClick}
 			type={type}
-			className={`${p} ${bg} ${color} ${border} ${hover}  hover:hover:bg-[#191B1C] hover:ring-3 ring-1 transition rounded-lg`}
+			className={`${p} ${bg} ${color} ${border} ${hover} p-2 bg-[#0B0D0B] hover:hover:bg-[#191B1C] hover:ring-3 ring-1 transition rounded-lg`}
 		>
 			{children}
 		</button>

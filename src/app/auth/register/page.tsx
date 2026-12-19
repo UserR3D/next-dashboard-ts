@@ -1,5 +1,7 @@
 'use client';
 
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
 import { signIn, useSession } from 'next-auth/react';
 import React from 'react';
 
@@ -70,34 +72,23 @@ export default function Page() {
 		return (
 			<div>
 				<form onSubmit={addUser}>
-					<label>
+					<Input type="text" id="name" name="name" setInput={setName}>
 						Name
-						<input
-							type="text"
-							className="border"
-							onChange={(e) => setName(e.currentTarget.value)}
-						/>
-					</label>
-
-					<label>
+					</Input>
+					<Input type="email" id="email" name="email" setInput={setEmail}>
 						Email
-						<input
-							type="email"
-							className="border"
-							onChange={(e) => setEmail(e.currentTarget.value)}
-						/>
-					</label>
-
-					<label>
+					</Input>
+					<Input
+						type="password"
+						id="password"
+						name="password"
+						setInput={setPassword}
+					>
 						Password
-						<input
-							type="password"
-							className="border"
-							onChange={(e) => setPassword(e.currentTarget.value)}
-						/>
-					</label>
-
-					<button type="submit">Register</button>
+					</Input>
+					<Button type="submit" p="p-3">
+						Register
+					</Button>
 				</form>
 
 				<div className="mt-4">
@@ -115,7 +106,7 @@ export default function Page() {
 				</div>
 
 				{error && (
-					<div>
+					<div className="text-red-800">
 						<p>{error.error}</p>
 						<p>{error.message}</p>
 					</div>

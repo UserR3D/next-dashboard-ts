@@ -6,7 +6,7 @@ export const Input = ({
 	setInput,
 }: {
 	children: React.ReactNode;
-	type: 'email' | 'password' | 'file' | 'search';
+	type: 'text' | 'email' | 'password' | 'file' | 'search';
 	id: string;
 	name: string;
 	setInput: React.Dispatch<React.SetStateAction<string>>;

@@ -1,10 +1,10 @@
 'use client';
 import { signIn } from 'next-auth/react';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { Button } from './ui/Button';
 import { Input } from './ui/Input';
+import Link from 'next/link';
 
 export const Login = () => {
 	const router = useRouter();
@@ -30,7 +30,6 @@ export const Login = () => {
 
 	return (
 		<form className="grid gap-2.5 justify-center" onSubmit={handleSubmit}>
-			<Image src={'/favicon.ico'} width={200} height={200} alt="logo" />
 			<Input type="email" id="email" name="email" setInput={setEmail}>
 				Email Address
 			</Input>
@@ -42,11 +41,11 @@ export const Login = () => {
 			>
 				Password
 			</Input>
+			<Link href="/auth/register">Register</Link>
 			<Button
 				type={'submit'}
 				p="p-2"
 				color="text-white"
-				bg="bg-[#0B0D0B]"
 				hover="hover:text-amber-500"
 			>
 				Sign in with Credentials
@@ -54,7 +53,6 @@ export const Login = () => {
 			<Button
 				p="p-2"
 				color="text-white"
-				bg="bg-[#0B0D0B]"
 				hover="hover:text-amber-500"
 				handleClick={(e) => {
 					e.preventDefault();
