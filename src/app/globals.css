@@ -6,6 +6,19 @@ body {
 	color: #fff;
 }
 
+a {
+	display: block;
+	background-color: #0b0d0b;
+	padding: 8px 16px;
+	transition: box-shadow 0.8s;
+	border-radius: 0.8rem;
+}
+
+a:hover {
+	background-color: var(--color-gray-800);
+	box-shadow: inset 6px 0px 0px #fff;
+}
+
 .container-lg {
 	max-width: 1440px;
 	margin: 0 auto;

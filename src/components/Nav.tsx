@@ -9,15 +9,12 @@ export const Nav = () => {
 	return (
 		<nav>
 			{!session ? (
-				<ul
-					className="nav-space p-4
-					[&>li]:px-4 [&>li]:py-2 [&>li]:rounded-lg [&>li]:hover:bg-gray-800 [&>li]:transition"
-				>
+				<ul className="nav-space p-4 gap-4">
 					<li>
 						<Link href={'/auth/register'}>Register</Link>
 					</li>
 					<li>
-						<Link href={'/auth/login'}>Login</Link>
+						<Link href={'/auth/signin'}>Login</Link>
 					</li>
 				</ul>
 			) : (

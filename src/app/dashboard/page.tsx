@@ -1,14 +1,11 @@
 'use client';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 
 export default function Home() {
 	const { data: session } = useSession();
-	const router = useRouter();
 	if (!session) {
-		router.push('/');
-		return <p>You must be logged fisrt</p>;
+		return <p>you must be logged first</p>;
 	}
 	return (
 		<div>

@@ -6,7 +6,7 @@ import { Button } from './ui/Button';
 import { Input } from './ui/Input';
 import Link from 'next/link';
 
-export const Login = () => {
+export const SignIn = () => {
 	const router = useRouter();
 
 	const [email, setEmail] = React.useState('');
@@ -29,7 +29,10 @@ export const Login = () => {
 	}
 
 	return (
-		<form className="grid gap-2.5 justify-center" onSubmit={handleSubmit}>
+		<form
+			className="grid gap-2.5 text-center justify-center"
+			onSubmit={handleSubmit}
+		>
 			<Input type="email" id="email" name="email" setInput={setEmail}>
 				Email Address
 			</Input>
@@ -41,7 +44,12 @@ export const Login = () => {
 			>
 				Password
 			</Input>
-			<Link href="/auth/register">Register</Link>
+			<hr />
+			<p>New here?</p>
+			<Link className="" href="/auth/register">
+				Register
+			</Link>
+			<hr />
 			<Button
 				type={'submit'}
 				p="p-2"
@@ -56,8 +64,7 @@ export const Login = () => {
 				hover="hover:text-amber-500"
 				handleClick={(e) => {
 					e.preventDefault();
-					router.back();
-					signIn('github', { redirect: true, callbackUrl: '/dashboard' });
+					signIn('github', { redirect: true, callbackUrl: '/' });
 				}}
 			>
 				Sign with Github
