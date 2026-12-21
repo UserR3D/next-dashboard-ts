@@ -3,12 +3,14 @@ export const Input = ({
 	type,
 	id,
 	name,
+	placeholder,
 	setInput,
 }: {
-	children: React.ReactNode;
+	children?: React.ReactNode;
 	type: 'text' | 'email' | 'password' | 'file' | 'search';
 	id: string;
 	name: string;
+	placeholder: string;
 	setInput: React.Dispatch<React.SetStateAction<string>>;
 }) => {
 	return (
@@ -21,7 +23,8 @@ export const Input = ({
 				type={type}
 				id={id}
 				name={name}
-				className="border-2 border-solid-"
+				className="border-2 border-solid"
+				placeholder={placeholder}
 			/>
 		</label>
 	);

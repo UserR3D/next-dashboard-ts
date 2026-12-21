@@ -30,13 +30,20 @@ export const SignIn = () => {
 
 	return (
 		<form
-			className="grid gap-2.5 text-center justify-center"
+			className="grid gap-4 text-center justify-center"
 			onSubmit={handleSubmit}
 		>
-			<Input type="email" id="email" name="email" setInput={setEmail}>
+			<Input
+				placeholder="Email"
+				type="email"
+				id="email"
+				name="email"
+				setInput={setEmail}
+			>
 				Email Address
 			</Input>
 			<Input
+				placeholder="Password"
 				type="password"
 				id="password"
 				name="password"
@@ -44,12 +51,6 @@ export const SignIn = () => {
 			>
 				Password
 			</Input>
-			<hr />
-			<p>New here?</p>
-			<Link className="" href="/auth/register">
-				Register
-			</Link>
-			<hr />
 			<Button
 				type={'submit'}
 				p="p-2"
@@ -58,6 +59,11 @@ export const SignIn = () => {
 			>
 				Sign in with Credentials
 			</Button>
+			{error && <p className="text-red-500">{error}</p>}
+			<hr />
+			<p>New here?</p>
+			<Link href="/auth/register">Register</Link>
+			<hr />
 			<Button
 				p="p-2"
 				color="text-white"
@@ -69,7 +75,6 @@ export const SignIn = () => {
 			>
 				Sign with Github
 			</Button>
-			{error && <p className="text-red-500">{error}</p>}
 		</form>
 	);
 };
