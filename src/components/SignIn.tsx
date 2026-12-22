@@ -30,7 +30,7 @@ export const SignIn = () => {
 
 	return (
 		<form
-			className="grid gap-4 text-center justify-center"
+			className="grid h-107 gap-4 text-center justify-center"
 			onSubmit={handleSubmit}
 		>
 			<Input

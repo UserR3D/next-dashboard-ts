@@ -33,7 +33,7 @@ export function Modal({ children }: { children: React.ReactNode }) {
 				ref={ref}
 				role="dialog"
 				aria-modal="true"
-				className="grid gap-4 justify-center  shadow-[#2b2d42] shadow-lg bg-[#212529] rounded-lg max-w-md w-full p-6 relative hover:ring-2"
+				className="relative box-border p-6 justify-center  shadow-[#2b2d42] shadow-lg bg-[#212529] rounded-lg max-w-sm w-full hover:ring-2"
 			>
 				<Image src={'/favicon.ico'} width={200} height={200} alt="logo" />
 				<button

@@ -42,7 +42,7 @@ export const Register = () => {
 	}
 	return (
 		<form
-			className="grid gap-2 place-items-center text-center"
+			className="grid grid-rows-5 h-107 gap-4 place-items-center text-center"
 			onSubmit={addUser}
 		>
 			<Input
@@ -75,12 +75,7 @@ export const Register = () => {
 			<Button type="submit" p="p-3">
 				Register
 			</Button>
-			{!error ? (
-				<div>
-					<p>Be welcome there</p>
-					<p>Do your thing</p>
-				</div>
-			) : (
+			{error && (
 				<div className="text-red-800">
 					<p>{error.error}</p>
 					<p>{error.message}</p>
