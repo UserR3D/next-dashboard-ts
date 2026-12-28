@@ -14,7 +14,7 @@ export const Register = () => {
 	const [password, setPassword] = React.useState('');
 	const [name, setName] = React.useState('');
 	const [results, setResults] = React.useState<boolean>(false);
-	const [error, setError] = React.useState<ErrorAdd | undefined>(undefined);
+	const [error, setError] = React.useState<ErrorAdd | null>(null);
 
 	async function addUser(e: React.SubmitEvent<HTMLFormElement>) {
 		e.preventDefault();
@@ -41,16 +41,14 @@ export const Register = () => {
 		});
 	}
 	return (
-		<form
-			className="grid grid-rows-5 h-107 gap-4 place-items-center text-center"
-			onSubmit={addUser}
-		>
+		<form className="flex flex-col gap-4 justify-center" onSubmit={addUser}>
 			<Input
 				placeholder="Name"
 				type="text"
 				id="name"
 				name="name"
-				setInput={setName}
+				setValue={setName}
+				value={name}
 			>
 				Name
 			</Input>
@@ -59,7 +57,8 @@ export const Register = () => {
 				type="email"
 				id="email"
 				name="email"
-				setInput={setEmail}
+				setValue={setEmail}
+				value={email}
 			>
 				Email
 			</Input>
@@ -68,19 +67,28 @@ export const Register = () => {
 				type="password"
 				id="password"
 				name="password"
-				setInput={setPassword}
+				setValue={setPassword}
+				value={password}
 			>
 				Password
 			</Input>
-			<Button type="submit" p="p-3">
-				Register
-			</Button>
-			{error && (
-				<div className="text-red-800">
-					<p>{error.error}</p>
-					<p>{error.message}</p>
-				</div>
-			)}
+			<Button type="submit">Register</Button>
+			<div
+				style={
+					error
+						? {
+								opacity: 100,
+								transition: 'opacity 0.4s ease',
+							}
+						: {
+								opacity: 0,
+							}
+				}
+				className="text-red-500 wrap-break-word break-all"
+			>
+				<p>{error?.error}</p>
+				<p>{error?.message}</p>
+			</div>
 			{results && (
 				<div>
 					<p>Success</p>

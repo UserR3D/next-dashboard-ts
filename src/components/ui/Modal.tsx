@@ -8,15 +8,14 @@ export function Modal({ children }: { children: React.ReactNode }) {
 	const router = useRouter();
 
 	React.useEffect(() => {
-		const handleOutClick = (event) => {
-			if (!ref.current?.contains(event.target)) {
+		const handleOutClick = (e: MouseEvent) => {
+			if (ref.current && !ref.current?.contains(e.target as Node)) {
 				router.back();
 			}
 		};
 		const handleKey = (e: KeyboardEvent) => {
-			e.preventDefault();
 			if (e.key === 'Escape') {
-				return router.back();
+				router.back();
 			}
 		};
 		window.addEventListener('click', handleOutClick);
@@ -31,15 +30,13 @@ export function Modal({ children }: { children: React.ReactNode }) {
 		<div className="fixed inset-0 flex items-center justify-center z-50">
 			<div
 				ref={ref}
-				role="dialog"
-				aria-modal="true"
-				className="relative box-border p-6 justify-center  shadow-[#2b2d42] shadow-lg bg-[#212529] rounded-lg max-w-sm w-full hover:ring-2"
+				className="animate-scale rounded-lg max-w-xs w-full min-h-170 relative box-border p-6 justify-center  shadow-[#2b2d42] shadow-lg bg-[#212529] hover:ring-2"
 			>
 				<Image src={'/favicon.ico'} width={200} height={200} alt="logo" />
 				<button
 					onClick={() => router.back()}
 					aria-label="Go back/Off modal"
-					className="absolute top-4 left-4  hover:text-cyan-200 transition"
+					className="absolute top-4 left-4  hover:text-cyan-200"
 				>
 					←
 				</button>

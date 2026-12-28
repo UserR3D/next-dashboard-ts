@@ -4,27 +4,30 @@ export const Input = ({
 	id,
 	name,
 	placeholder,
-	setInput,
+	setValue,
+	value,
 }: {
 	children?: React.ReactNode;
 	type: 'text' | 'email' | 'password' | 'file' | 'search';
 	id: string;
 	name: string;
 	placeholder: string;
-	setInput: React.Dispatch<React.SetStateAction<string>>;
+	setValue: React.Dispatch<React.SetStateAction<string>>;
+	value: string;
 }) => {
 	return (
 		<label>
 			{children}
 			<input
 				onChange={(e) => {
-					setInput(e.target.value);
+					setValue(e.target.value);
 				}}
+				value={value}
 				type={type}
 				id={id}
 				name={name}
-				className="border-2 border-solid"
 				placeholder={placeholder}
+				className="border-2 border-solid w-full"
 			/>
 		</label>
 	);

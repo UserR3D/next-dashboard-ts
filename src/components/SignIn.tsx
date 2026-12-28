@@ -11,7 +11,7 @@ export const SignIn = () => {
 
 	const [email, setEmail] = React.useState('');
 	const [password, setPassword] = React.useState('');
-	const [error, setError] = React.useState('');
+	const [error, setError] = React.useState<string | null>(null);
 
 	async function handleSubmit(e: React.SubmitEvent) {
 		e.preventDefault();
@@ -30,7 +30,7 @@ export const SignIn = () => {
 
 	return (
 		<form
-			className="grid h-107 gap-4 text-center justify-center"
+			className="flex flex-col gap-4 justify-center"
 			onSubmit={handleSubmit}
 		>
 			<Input
@@ -38,7 +38,8 @@ export const SignIn = () => {
 				type="email"
 				id="email"
 				name="email"
-				setInput={setEmail}
+				setValue={setEmail}
+				value={email}
 			>
 				Email Address
 			</Input>
@@ -47,7 +48,8 @@ export const SignIn = () => {
 				type="password"
 				id="password"
 				name="password"
-				setInput={setPassword}
+				setValue={setPassword}
+				value={password}
 			>
 				Password
 			</Input>
@@ -59,7 +61,23 @@ export const SignIn = () => {
 			>
 				Sign in with Credentials
 			</Button>
-			{error && <p className="text-red-500">{error}</p>}
+			<p
+				style={
+					error
+						? {
+								opacity: 100,
+								height: 25,
+								transition: 'opacity 0.66s ease, height 0.66s ease',
+							}
+						: {
+								opacity: 0,
+								height: 0,
+							}
+				}
+				className="text-red-500"
+			>
+				{error}
+			</p>
 			<hr />
 			<p>New here?</p>
 			<Link href="/auth/register">Register</Link>
