@@ -16,7 +16,9 @@ export const RealTimeChat = () => {
 	}, [messages, newMessages]);
 	const messagesElement = React.useRef<HTMLDivElement>(null);
 	const [content, setContent] = React.useState('');
-	const [isInScreen, setIsInScreen] = React.useState<boolean | undefined>(false);
+	const [isInScreen, setIsInScreen] = React.useState<boolean | undefined>(
+		false,
+	);
 
 	function handleMessage(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
 		e.preventDefault();
@@ -25,17 +27,17 @@ export const RealTimeChat = () => {
 		setContent('');
 	}
 
-  function scrollBottom(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
-    e.preventDefault()
-    const scrollToMove = new scrollAdjust(messagesElement);
+	function scrollBottom(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {
+		e.preventDefault();
+		const scrollToMove = new scrollAdjust(messagesElement);
 		if (messagesElement.current) {
 			scrollToMove.scrollToBottom();
-    }
+		}
 	}
 
 	function handleScroll(e: React.UIEvent<HTMLDivElement>) {
-    const scrollToMove = new scrollAdjust(undefined, e);
-    setIsInScreen(scrollToMove.halvedScroll());
+		const scrollToMove = new scrollAdjust(undefined, e);
+		setIsInScreen(scrollToMove.halvedScroll());
 	}
 
 	React.useEffect(() => {
@@ -56,7 +58,6 @@ export const RealTimeChat = () => {
 				ref={messagesElement}
 				className="relative text-white max-h-100 h-auto scroll-smooth rounded-xl break-all overflow-hidden overflow-y-auto"
 			>
-
 				{cachedMessages.map((message) => {
 					return (
 						<ul className="p-2" key={message.id}>
@@ -79,13 +80,16 @@ export const RealTimeChat = () => {
 							</li>
 						</ul>
 					);
-        })}
+				})}
 			</div>
-      <form className="relative mt-6 p-4 border-t flex justify-center gap-4">
-    				{isInScreen ? (
-					<button onClick={scrollBottom} className="bg-black p-3 rounded-[50%] animate-bounce absolute -top-13 cursor-pointer ">
+			<form className="relative mt-6 p-4 border-t flex justify-center gap-4">
+				{isInScreen ? (
+					<button
+						onClick={scrollBottom}
+						className="bg-black p-3 rounded-[50%] animate-bounce absolute -top-13 cursor-pointer "
+					>
 						↓
-          </button>
+					</button>
 				) : null}
 				<input
 					onChange={(e) => setContent(e.target.value)}
@@ -99,7 +103,7 @@ export const RealTimeChat = () => {
 					onClick={handleMessage}
 				>
 					Button
-        </button>
+				</button>
 			</form>
 		</div>
 	);

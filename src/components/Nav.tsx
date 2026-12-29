@@ -24,7 +24,7 @@ export const Nav = () => {
 					</li>
 					{session.user.image ? (
 						<li>
-							<ul className="bg-white relative">
+							<ul className=" relative">
 								<li>
 									<Image
 										alt="User profile"

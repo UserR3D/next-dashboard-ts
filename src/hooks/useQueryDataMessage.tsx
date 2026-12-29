@@ -7,16 +7,23 @@ export const useQueryData = () => {
 		[],
 	);
 	React.useEffect(() => {
+		let active = true;
 		async function storedMessages() {
 			const { data, error } = await supabase
 				.from('message')
-				.select('*, "user" (name, email)');
+				.select('*, "user" (name, email)')
+				.order('createdAt', { ascending: true });
 			if (error) {
 				console.error(error.message);
 			}
-			setNewMessages(data);
+			if (active) {
+				setNewMessages(data ?? []);
+			}
 		}
 		storedMessages();
+		return () => {
+			active = false;
+		};
 	}, []);
 
 	async function handleDatabaseMessasge(content: string) {
