@@ -1,6 +1,7 @@
 'use client';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Home() {
 	const { data: session } = useSession();
@@ -23,6 +24,7 @@ export default function Home() {
 			) : (
 				''
 			)}
+			<Link href={'/auth/upload'}>Upload</Link>
 		</div>
 	);
 }

@@ -1,7 +1,16 @@
 import { getServerSession } from 'next-auth';
 import { serviceCloud } from '../../services/serviceCloud';
 import { authOptions } from '@/config/auth';
-import { uploadFileImage } from '@/config/uploaderCloud';
+import { uploadFileImage } from '@/lib/uploaderCloud';
+import { handleServer } from '@/lib/serverHandling';
+
+const allowedTypes = [
+	'image/png',
+	'image/webp',
+	'image/jpeg',
+	'image/gif',
+	'image/avif',
+];
 
 export async function POST(req: Request) {
 	const session = await getServerSession(authOptions);
@@ -13,16 +22,21 @@ export async function POST(req: Request) {
 	const formData = await req.formData();
 	const file = formData.get('image') as File;
 
-	if (!file) {
-		return new Response('No file', { status: 400 });
+	if (!allowedTypes.includes(file.type)) {
+		return handleServer<ErrorApi>(
+			{
+				error: 'Bad Request',
+				message: 'Only images are accepted',
+			},
+			400,
+		);
+	} else {
+		const bytes = await file.arrayBuffer();
+		const buffer = Buffer.from(bytes);
+
+		const upload = await uploadFileImage(buffer);
+		const serviceResponse = await serviceCloud(session, upload);
+
+		return Response.json({ url: upload.secure_url, api: serviceResponse });
 	}
-
-	const bytes = await file.arrayBuffer();
-	const buffer = Buffer.from(bytes);
-
-	const upload = await uploadFileImage(buffer);
-
-	const serviceResponse = await serviceCloud(session, upload);
-
-	return Response.json({ url: upload.secure_url, api: serviceResponse });
 }

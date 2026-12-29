@@ -1,5 +1,5 @@
 import { UploadApiResponse } from 'cloudinary';
-import cloudinary from './cloudinary';
+import cloudinary from '@/config/cloudinary';
 
 export async function uploadFileImage(buffer: Buffer<ArrayBuffer>) {
 	return await new Promise<UploadApiResponse>((resolve, reject) => {
@@ -14,5 +14,16 @@ export async function uploadFileImage(buffer: Buffer<ArrayBuffer>) {
 				},
 			)
 			.end(buffer);
+	});
+}
+
+export async function deleteFileImage(public_id: string) {
+	return await new Promise<UploadApiResponse>((resolve, reject) => {
+		cloudinary.uploader.destroy(public_id, (result, error) => {
+			if (error) {
+				reject(error);
+			}
+			resolve(result);
+		});
 	});
 }

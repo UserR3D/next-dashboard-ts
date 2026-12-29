@@ -1,4 +1,5 @@
 import { prisma } from '@/config/prisma';
+import { deleteFileImage } from '@/lib/uploaderCloud';
 import { UploadApiResponse } from 'cloudinary';
 import { Session } from 'next-auth';
 
@@ -8,8 +9,12 @@ export async function serviceCloud(
 ) {
 	const user = await prisma.user.findUniqueOrThrow({
 		where: { email: session.user.email! },
+		include: { customImage: true },
 	});
-
+	const publicId = user.customImage?.publicId;
+	if (publicId) {
+		deleteFileImage(publicId);
+	}
 	await prisma.image.upsert({
 		where: { userId: user.id },
 		update: {

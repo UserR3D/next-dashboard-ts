@@ -1,0 +1,51 @@
+'use client';
+import { useSession } from 'next-auth/react';
+import React from 'react';
+
+export default function Page() {
+	const [file, setFile] = React.useState<File | null>(null);
+	const [error, setError] = React.useState<ErrorApi>();
+
+	const { data: session } = useSession();
+
+	if (!session) return null;
+	async function uploadImage() {
+		if (!file) {
+			return setError({ error: 'Bad Request', message: 'No file selected' });
+		}
+
+		const formData = new FormData();
+		formData.append('image', file);
+
+		const response = await fetch('/api/upload', {
+			method: 'POST',
+			body: formData,
+		});
+
+		const data = await response.json();
+		if (!response.ok) {
+			setError(data);
+		}
+	}
+
+	return (
+		<div>
+			<input
+				type="file"
+				accept="image/*"
+				onChange={(e) => {
+					if (e.target.files?.[0]) {
+						setFile(e.target.files[0]);
+					}
+				}}
+			/>
+			{error && (
+				<div>
+					<p>{error.error}</p>
+					<p>{error.message}</p>
+				</div>
+			)}
+			<button onClick={uploadImage}>Upload Image</button>
+		</div>
+	);
+}

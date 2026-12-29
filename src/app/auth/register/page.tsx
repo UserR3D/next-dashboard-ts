@@ -38,19 +38,7 @@ export default function Page() {
 			<div>
 				<Register />
 
-				<div className="mt-4">
-					{/*<input
-						type="file"
-						accept="image/*"
-						onChange={(e) => {
-							if (e.target.files?.[0]) {
-								setFile(e.target.files[0]);
-							}
-						}}
-					/>
-
-					<button onClick={uploadImage}>Upload Image</button>*/}
-				</div>
+				<div className="mt-4"></div>
 			</div>
 		);
 	}

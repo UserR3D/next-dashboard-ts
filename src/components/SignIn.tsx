@@ -34,10 +34,10 @@ export const SignIn = () => {
 			onSubmit={handleSubmit}
 		>
 			<Input
-				placeholder="Email"
+				placeholder="Your Email"
 				type="email"
-				id="email"
-				name="email"
+				id="yemail"
+				name="yemail"
 				setValue={setEmail}
 				value={email}
 			>
