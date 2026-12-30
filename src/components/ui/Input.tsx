@@ -1,33 +1,35 @@
+import { ChangeEvent } from 'react';
+
 export const Input = ({
 	children,
 	type,
 	id,
 	name,
 	placeholder,
-	setValue,
-	value,
+	accept,
+	className,
+	onChange,
 }: {
 	children?: React.ReactNode;
 	type: 'text' | 'email' | 'password' | 'file' | 'search';
 	id: string;
 	name: string;
-	placeholder: string;
-	setValue: React.Dispatch<React.SetStateAction<string>>;
-	value: string;
+	placeholder?: string;
+	accept?: string;
+	className?: string;
+	onChange: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
 }) => {
 	return (
 		<label>
 			{children}
 			<input
-				onChange={(e) => {
-					setValue(e.target.value);
-				}}
-				value={value}
+				onChange={onChange}
 				type={type}
 				id={id}
 				name={name}
 				placeholder={placeholder}
-				className="border-2 border-solid w-full"
+				accept={accept}
+				className={`border-2 border-solid w-fit h-fit ${className}`}
 			/>
 		</label>
 	);

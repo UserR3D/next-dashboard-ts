@@ -1,4 +1,5 @@
 'use client';
+import { Input } from '@/components/ui/Input';
 import { useSession } from 'next-auth/react';
 import React from 'react';
 
@@ -30,15 +31,20 @@ export default function Page() {
 
 	return (
 		<div>
-			<input
+			<Input
 				type="file"
+				id="file"
+				name="file"
+				placeholder="Put a image here"
 				accept="image/*"
 				onChange={(e) => {
 					if (e.target.files?.[0]) {
 						setFile(e.target.files[0]);
 					}
 				}}
-			/>
+			>
+				File
+			</Input>
 			{error && (
 				<div>
 					<p>{error.error}</p>

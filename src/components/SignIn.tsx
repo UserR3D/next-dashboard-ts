@@ -38,18 +38,21 @@ export const SignIn = () => {
 				type="email"
 				id="yemail"
 				name="yemail"
-				setValue={setEmail}
-				value={email}
+				onChange={(e) => {
+					setEmail(e.target.value);
+				}}
 			>
 				Email Address
 			</Input>
+
 			<Input
 				placeholder="Password"
 				type="password"
 				id="password"
 				name="password"
-				setValue={setPassword}
-				value={password}
+				onChange={(e) => {
+					setPassword(e.target.value);
+				}}
 			>
 				Password
 			</Input>

@@ -1,5 +1,6 @@
 'use client';
 
+import { Input } from '@/components/ui/Input';
 import { useQueryData } from '@/hooks/useQueryDataMessage';
 import { useRealTimeChat } from '@/hooks/useRealtimeChat';
 import { scrollAdjust } from '@/lib/scrollAdjust';
@@ -82,20 +83,23 @@ export const RealTimeChat = () => {
 					);
 				})}
 			</div>
-			<form className="relative mt-6 p-4 border-t flex justify-center gap-4">
+			<form className="relative mt-6 p-4 border-t grid grid-cols-[1fr_auto] justify-center gap-4">
 				{isInScreen ? (
 					<button
 						onClick={scrollBottom}
-						className="bg-black p-3 rounded-[50%] animate-bounce absolute -top-13 cursor-pointer "
+						className="bg-black p-3 rounded-[50%] animate-bounce absolute -top-13 right-70 cursor-pointer"
 					>
 						↓
 					</button>
 				) : null}
-				<input
-					onChange={(e) => setContent(e.target.value)}
-					className="flex-1 border rounded-md"
+				<Input
+					id="messageSend"
+					name="messageSend"
 					type="text"
-					value={content}
+					className="h-full w-full"
+					onChange={(e) => {
+						setContent(e.target.value);
+					}}
 				/>
 				<button
 					className="bg-blue-800 p-4 rounded-xs"

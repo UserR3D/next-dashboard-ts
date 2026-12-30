@@ -47,8 +47,9 @@ export const Register = () => {
 				type="text"
 				id="name"
 				name="name"
-				setValue={setName}
-				value={name}
+				onChange={(e) => {
+					setName(e.target.value);
+				}}
 			>
 				Name
 			</Input>
@@ -57,8 +58,9 @@ export const Register = () => {
 				type="email"
 				id="email"
 				name="email"
-				setValue={setEmail}
-				value={email}
+				onChange={(e) => {
+					setEmail(e.target.value);
+				}}
 			>
 				Email
 			</Input>
@@ -67,8 +69,9 @@ export const Register = () => {
 				type="password"
 				id="password"
 				name="password"
-				setValue={setPassword}
-				value={password}
+				onChange={(e) => {
+					setPassword(e.target.value);
+				}}
 			>
 				Password
 			</Input>
