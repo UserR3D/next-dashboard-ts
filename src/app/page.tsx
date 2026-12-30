@@ -8,6 +8,7 @@ export default async function Home() {
 		<main>
 			<RealTimeChat />
 			<Link href={'/dashboard'}>DashBoard</Link>
+			<Link href={'/post'}>Post</Link>
 		</main>
 	);
 }
