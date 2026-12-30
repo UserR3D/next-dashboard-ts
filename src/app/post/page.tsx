@@ -41,9 +41,10 @@ export default function Page() {
 				id="title"
 				name="title"
 				placeholder="Title"
-				setValue={setTitle}
 				type="text"
-				value={title}
+				onChange={(e) => {
+					setTitle(e.target.value);
+				}}
 			>
 				Title
 			</Input>
@@ -51,9 +52,10 @@ export default function Page() {
 				id="description"
 				name="description"
 				placeholder="Description"
-				setValue={setDescription}
 				type="text"
-				value={description}
+				onChange={(e) => {
+					setDescription(e.target.value);
+				}}
 			>
 				Description
 			</Input>
