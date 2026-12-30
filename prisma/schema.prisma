@@ -19,6 +19,7 @@ model Post {
   view_p      Int      @default(0)
   authorId    String
   author      User     @relation(fields: [authorId], references: [id])
+
   @@map("post")
 }
 
@@ -71,6 +72,7 @@ model Image {
   url       String
   version   Int
   user      User     @relation(fields: [userId], references: [id])
+
   @@map("image")
 }
 
@@ -99,5 +101,6 @@ model User {
   posts         Post[]
   sessions      Session[]
   messages      Message[]
+
   @@map("user")
 }

@@ -21,7 +21,7 @@ export async function serviceAuth(email: string, password: string) {
 	};
 	const token = await encode({
 		token: payload,
-		secret: process.env.AUTH_SECRET!,
+		secret: process.env.NEXTAUTH_SECRET!,
 	});
 
 	const res = NextResponse.json(payload);

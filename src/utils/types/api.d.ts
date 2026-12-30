@@ -31,3 +31,13 @@ interface ChatMessage {
 	};
 	createdAt: string;
 }
+
+interface PostsGet {
+	createdAt: Date;
+	title: string;
+	description: string;
+	img_name: string | null;
+	img_data: string | null;
+	published: boolean;
+	view_p: number;
+}
