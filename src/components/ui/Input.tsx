@@ -29,7 +29,7 @@ export const Input = ({
 				name={name}
 				placeholder={placeholder}
 				accept={accept}
-				className={`border-2 border-solid w-fit h-fit ${className}`}
+				className={`border-2 border-solid w-full h-full ${className}`}
 			/>
 		</label>
 	);
