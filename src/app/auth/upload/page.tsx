@@ -43,8 +43,21 @@ export default function Page() {
 					}
 				}}
 			>
-				File
+				File Archieve | {file ? file.name : 'No file'}
 			</Input>
+			{file && (
+				<iframe
+					src={URL.createObjectURL(file)}
+					title={file.name}
+					loading="lazy"
+					referrerPolicy="strict-origin-when-cross-origin"
+					onLoad={() => {
+						URL.revokeObjectURL(URL.createObjectURL(file));
+					}}
+					name={'updloadIframe'}
+					id={'uploadIframe'}
+				></iframe>
+			)}
 			{error && (
 				<div>
 					<p>{error.error}</p>

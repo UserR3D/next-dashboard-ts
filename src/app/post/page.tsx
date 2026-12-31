@@ -1,12 +1,16 @@
 'use client';
 
 import { Input } from '@/components/ui/Input';
+import Image from 'next/image';
 import React from 'react';
 
 export default function Page() {
 	const [title, setTitle] = React.useState('');
 	const [description, setDescription] = React.useState('');
+	const [imgName, setImgName] = React.useState('');
 	const [posts, setPosts] = React.useState<NullAble<PostsGet[]>>([]);
+	const [file, setFile] = React.useState<File | undefined>(undefined);
+
 	React.useEffect(() => {
 		async function handleGet() {
 			const response = await fetch('/api/posts', {
@@ -26,13 +30,13 @@ export default function Page() {
 			body: JSON.stringify({
 				title,
 				description,
+				img_name: imgName,
 				published: true,
 			}),
 		});
 		const post = await response.json();
 		return post;
 	}
-
 	if (posts?.length === 0) return null;
 
 	return (
@@ -59,11 +63,64 @@ export default function Page() {
 			>
 				Description
 			</Input>
+			<Input
+				id="imageName"
+				name="imageName"
+				placeholder="Tag"
+				type="text"
+				onChange={(e) => {
+					setImgName(e.target.value);
+				}}
+			>
+				Image Tag
+			</Input>
+			<Input
+				id="imageData"
+				name="imageData"
+				type="file"
+				onChange={(e) => {
+					if (e.target.files?.[0]) setFile(e.target.files[0]);
+				}}
+			>
+				File Archieve | {file ? file.name : 'No File'}
+			</Input>
+
+			{file && (
+				<iframe
+					src={URL.createObjectURL(file)}
+					title={file.name}
+					loading="lazy"
+					referrerPolicy="strict-origin-when-cross-origin"
+					onLoad={() => {
+						URL.revokeObjectURL(URL.createObjectURL(file));
+					}}
+					name={'updloadIframe'}
+					id={'uploadIframe'}
+				></iframe>
+			)}
 			<button onClick={handleSubmit}>Buttao</button>
 			<div>
 				{posts?.length !== 0 &&
 					posts?.map((item, index) => {
-						return <p key={index}>{item.description}</p>;
+						return (
+							<div key={index}>
+								<p>{item.title}</p>
+								<p>{item.description}</p>
+								<p>{item.img_name}</p>
+								<p>{item.img_data}</p>
+								<p>{item.view_p}</p>
+								<p>{item.published}</p>
+								<p>
+									{new Date(item.createdAt).toLocaleString('BR', {
+										day: '2-digit',
+										month: '2-digit',
+										year: 'numeric',
+										hour: '2-digit',
+										minute: '2-digit',
+									})}
+								</p>
+							</div>
+						);
 					})}
 			</div>
 		</form>
