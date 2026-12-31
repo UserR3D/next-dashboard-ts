@@ -64,10 +64,6 @@ button {
 	border-radius: 0.5rem;
 }
 
-label {
-	display: block;
-}
-
 input {
 	display: block;
 	background-color: #fff;

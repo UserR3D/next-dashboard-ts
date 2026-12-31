@@ -8,6 +8,7 @@ export const Input = ({
 	placeholder,
 	accept,
 	className,
+	value,
 	onChange,
 }: {
 	children?: React.ReactNode;
@@ -17,20 +18,19 @@ export const Input = ({
 	placeholder?: string;
 	accept?: string;
 	className?: string;
+	value?: string;
 	onChange: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
 }) => {
 	return (
-		<label>
-			{children}
-			<input
-				onChange={onChange}
-				type={type}
-				id={id}
-				name={name}
-				placeholder={placeholder}
-				accept={accept}
-				className={`border-2 border-solid w-full h-full ${className}`}
-			/>
-		</label>
+		<input
+			onChange={onChange}
+			type={type}
+			id={id}
+			name={name}
+			placeholder={placeholder}
+			accept={accept}
+			value={value}
+			className={`border-2 border-solid w-full h-full ${className}`}
+		/>
 	);
 };
