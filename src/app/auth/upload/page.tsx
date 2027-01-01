@@ -31,20 +31,21 @@ export default function Page() {
 
 	return (
 		<div>
-			<Input
-				type="file"
-				id="file"
-				name="file"
-				placeholder="Put a image here"
-				accept="image/*"
-				onChange={(e) => {
-					if (e.target.files?.[0]) {
-						setFile(e.target.files[0]);
-					}
-				}}
-			>
+			<label>
 				File Archieve | {file ? file.name : 'No file'}
-			</Input>
+				<Input
+					type="file"
+					id="file"
+					name="file"
+					placeholder="Put a image here"
+					accept="image/*"
+					onChange={(e) => {
+						if (e.target.files?.[0]) {
+							setFile(e.target.files[0]);
+						}
+					}}
+				/>
+			</label>
 			{file && (
 				<iframe
 					src={URL.createObjectURL(file)}
@@ -56,7 +57,7 @@ export default function Page() {
 					}}
 					name={'updloadIframe'}
 					id={'uploadIframe'}
-				></iframe>
+				/>
 			)}
 			{error && (
 				<div>

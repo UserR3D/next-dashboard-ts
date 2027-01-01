@@ -42,39 +42,42 @@ export const Register = () => {
 	}
 	return (
 		<form className="flex flex-col gap-4 justify-center" onSubmit={addUser}>
-			<Input
-				placeholder="Name"
-				type="text"
-				id="name"
-				name="name"
-				onChange={(e) => {
-					setName(e.target.value);
-				}}
-			>
+			<label>
 				Name
-			</Input>
-			<Input
-				placeholder="Email"
-				type="email"
-				id="email"
-				name="email"
-				onChange={(e) => {
-					setEmail(e.target.value);
-				}}
-			>
+				<Input
+					placeholder="Name"
+					type="text"
+					id="name"
+					name="name"
+					onChange={(e) => {
+						setName(e.target.value);
+					}}
+				/>
+			</label>
+			<label>
 				Email
-			</Input>
-			<Input
-				placeholder="Password"
-				type="password"
-				id="password"
-				name="password"
-				onChange={(e) => {
-					setPassword(e.target.value);
-				}}
-			>
+				<Input
+					placeholder="Email"
+					type="email"
+					id="email"
+					name="email"
+					onChange={(e) => {
+						setEmail(e.target.value);
+					}}
+				/>
+			</label>
+			<label>
 				Password
-			</Input>
+				<Input
+					placeholder="Password"
+					type="password"
+					id="password"
+					name="password"
+					onChange={(e) => {
+						setPassword(e.target.value);
+					}}
+				/>
+			</label>
 			<Button type="submit">Register</Button>
 			<div
 				style={

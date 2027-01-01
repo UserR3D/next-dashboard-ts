@@ -33,29 +33,30 @@ export const SignIn = () => {
 			className="flex flex-col gap-4 justify-center"
 			onSubmit={handleSubmit}
 		>
-			<Input
-				placeholder="Your Email"
-				type="email"
-				id="yemail"
-				name="yemail"
-				onChange={(e) => {
-					setEmail(e.target.value);
-				}}
-			>
-				Email Address
-			</Input>
-
-			<Input
-				placeholder="Password"
-				type="password"
-				id="password"
-				name="password"
-				onChange={(e) => {
-					setPassword(e.target.value);
-				}}
-			>
+			<label>
+				Email
+				<Input
+					placeholder="Your Email"
+					type="email"
+					id="yemail"
+					name="yemail"
+					onChange={(e) => {
+						setEmail(e.target.value);
+					}}
+				/>
+			</label>
+			<label>
 				Password
-			</Input>
+				<Input
+					placeholder="Password"
+					type="password"
+					id="password"
+					name="password"
+					onChange={(e) => {
+						setPassword(e.target.value);
+					}}
+				/>
+			</label>
 			<Button
 				type={'submit'}
 				p="p-2"

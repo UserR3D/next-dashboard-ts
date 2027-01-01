@@ -1,7 +1,6 @@
 'use client';
 
 import { Input } from '@/components/ui/Input';
-import Image from 'next/image';
 import React from 'react';
 
 export default function Page() {
@@ -41,50 +40,53 @@ export default function Page() {
 
 	return (
 		<form>
-			<Input
-				id="title"
-				name="title"
-				placeholder="Title"
-				type="text"
-				onChange={(e) => {
-					setTitle(e.target.value);
-				}}
-			>
+			<label>
 				Title
-			</Input>
-			<Input
-				id="description"
-				name="description"
-				placeholder="Description"
-				type="text"
-				onChange={(e) => {
-					setDescription(e.target.value);
-				}}
-			>
+				<Input
+					id="title"
+					name="title"
+					placeholder="Title"
+					type="text"
+					onChange={(e) => {
+						setTitle(e.target.value);
+					}}
+				/>
+			</label>
+			<label>
 				Description
-			</Input>
-			<Input
-				id="imageName"
-				name="imageName"
-				placeholder="Tag"
-				type="text"
-				onChange={(e) => {
-					setImgName(e.target.value);
-				}}
-			>
+				<Input
+					id="description"
+					name="description"
+					placeholder="Description"
+					type="text"
+					onChange={(e) => {
+						setDescription(e.target.value);
+					}}
+				/>
+			</label>
+			<label>
 				Image Tag
-			</Input>
-			<Input
-				id="imageData"
-				name="imageData"
-				type="file"
-				onChange={(e) => {
-					if (e.target.files?.[0]) setFile(e.target.files[0]);
-				}}
-			>
+				<Input
+					id="imageName"
+					name="imageName"
+					placeholder="Tag"
+					type="text"
+					onChange={(e) => {
+						setImgName(e.target.value);
+					}}
+				/>
+			</label>
+			<label>
 				File Archieve | {file ? file.name : 'No File'}
-			</Input>
-
+				<Input
+					id="imageData"
+					name="imageData"
+					type="file"
+					onChange={(e) => {
+						if (e.target.files?.[0]) setFile(e.target.files[0]);
+					}}
+				/>
+			</label>
 			{file && (
 				<iframe
 					src={URL.createObjectURL(file)}
@@ -96,7 +98,7 @@ export default function Page() {
 					}}
 					name={'updloadIframe'}
 					id={'uploadIframe'}
-				></iframe>
+				/>
 			)}
 			<button onClick={handleSubmit}>Buttao</button>
 			<div>

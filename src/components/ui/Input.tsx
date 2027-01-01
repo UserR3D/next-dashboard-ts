@@ -1,7 +1,6 @@
 import { ChangeEvent } from 'react';
 
 export const Input = ({
-	children,
 	type,
 	id,
 	name,
@@ -11,7 +10,6 @@ export const Input = ({
 	value,
 	onChange,
 }: {
-	children?: React.ReactNode;
 	type: 'text' | 'email' | 'password' | 'file' | 'search';
 	id: string;
 	name: string;
