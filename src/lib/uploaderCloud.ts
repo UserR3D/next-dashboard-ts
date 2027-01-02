@@ -1,11 +1,14 @@
 import { UploadApiResponse } from 'cloudinary';
 import cloudinary from '@/config/cloudinary';
 
-export async function uploadFileImage(buffer: Buffer<ArrayBuffer>) {
+export async function uploadFileImage(
+	buffer: Buffer<ArrayBuffer>,
+	type: 'image' | 'video' | 'raw' | 'auto' | undefined,
+) {
 	return await new Promise<UploadApiResponse>((resolve, reject) => {
 		cloudinary.uploader
 			.upload_stream(
-				{ folder: 'users', resource_type: 'auto' },
+				{ folder: 'users', resource_type: type },
 				(error, uploadResult) => {
 					if (error) {
 						return reject(error);

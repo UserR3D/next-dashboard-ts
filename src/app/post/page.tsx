@@ -7,6 +7,7 @@ export default function Page() {
 	const [title, setTitle] = React.useState('');
 	const [description, setDescription] = React.useState('');
 	const [imgName, setImgName] = React.useState('');
+	const [error, setError] = React.useState<ErrorApi>();
 	const [posts, setPosts] = React.useState<NullAble<PostsGet[]>>([]);
 	const [file, setFile] = React.useState<File | undefined>(undefined);
 
@@ -23,19 +24,29 @@ export default function Page() {
 
 	async function handleSubmit(e: React.MouseEvent) {
 		e.preventDefault();
+
+		const formData = new FormData();
+		// if (file) {
+		// 	formData.append('image', file);
+		// }
+		formData.append('title', title);
+		formData.append('description', description);
+		formData.append('img_name', imgName);
+
 		const response = await fetch('/api/posts', {
 			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				title,
-				description,
-				img_name: imgName,
-				published: true,
-			}),
+			body: formData,
 		});
-		const post = await response.json();
-		return post;
+		if (!response.ok) {
+			setError({ error: 'ops a little error here', message: 'gitgud' });
+		}
+		setTitle('');
+		setDescription('');
+		setImgName('');
+
+		return response.json;
 	}
+
 	if (posts?.length === 0) return null;
 
 	return (
@@ -50,6 +61,7 @@ export default function Page() {
 					onChange={(e) => {
 						setTitle(e.target.value);
 					}}
+					value={title}
 				/>
 			</label>
 			<label>
@@ -62,6 +74,7 @@ export default function Page() {
 					onChange={(e) => {
 						setDescription(e.target.value);
 					}}
+					value={description}
 				/>
 			</label>
 			<label>
@@ -74,6 +87,7 @@ export default function Page() {
 					onChange={(e) => {
 						setImgName(e.target.value);
 					}}
+					value={imgName}
 				/>
 			</label>
 			<label>
@@ -83,7 +97,7 @@ export default function Page() {
 					name="imageData"
 					type="file"
 					onChange={(e) => {
-						if (e.target.files?.[0]) setFile(e.target.files[0]);
+						// if (e.target.files?.[0]) setFile(e.target.files[0]);
 					}}
 				/>
 			</label>
@@ -92,7 +106,6 @@ export default function Page() {
 					src={URL.createObjectURL(file)}
 					title={file.name}
 					loading="lazy"
-					referrerPolicy="strict-origin-when-cross-origin"
 					onLoad={() => {
 						URL.revokeObjectURL(URL.createObjectURL(file));
 					}}
@@ -102,7 +115,7 @@ export default function Page() {
 			)}
 			<button onClick={handleSubmit}>Buttao</button>
 			<div>
-				{posts?.length !== 0 &&
+				{/*{posts?.length !== 0 &&
 					posts?.map((item, index) => {
 						return (
 							<div key={index}>
@@ -123,7 +136,7 @@ export default function Page() {
 								</p>
 							</div>
 						);
-					})}
+					})}*/}
 			</div>
 		</form>
 	);

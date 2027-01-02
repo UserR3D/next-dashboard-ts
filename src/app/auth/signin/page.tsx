@@ -10,9 +10,9 @@ export default function Page() {
 
 	if (!session) {
 		return (
-			<div className="m-[8vw_auto] flex justify-center shadow-[#2b2d42] shadow-lg bg-[#212529] rounded-lg max-w-md w-full p-6 relative hover:ring-2 transition">
+			<section className="m-[8vw_auto] flex justify-center shadow-[#2b2d42] shadow-lg bg-[#212529] rounded-lg max-w-md w-full p-6 relative hover:ring-2 transition">
 				<SignIn />
-			</div>
+			</section>
 		);
 	}
 }

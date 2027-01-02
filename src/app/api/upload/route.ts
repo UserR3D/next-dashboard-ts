@@ -1,5 +1,5 @@
 import { getServerSession } from 'next-auth';
-import { serviceCloud } from '../../services/serviceCloud';
+import { serviceCloudProfile } from '../../services/serviceCloud';
 import { authOptions } from '@/config/auth';
 import { uploadFileImage } from '@/lib/uploaderCloud';
 import { handleServer } from '@/lib/serverHandling';
@@ -34,8 +34,8 @@ export async function POST(req: Request) {
 		const bytes = await file.arrayBuffer();
 		const buffer = Buffer.from(bytes);
 
-		const upload = await uploadFileImage(buffer);
-		const serviceResponse = await serviceCloud(session, upload);
+		const upload = await uploadFileImage(buffer, 'image');
+		const serviceResponse = await serviceCloudProfile(session, upload);
 
 		return Response.json({ url: upload.secure_url, api: serviceResponse });
 	}

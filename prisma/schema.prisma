@@ -8,21 +8,6 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-model Post {
-  id          String   @id @default(cuid())
-  title       String
-  createdAt   DateTime @default(now())
-  img_name    String?
-  img_data    String?
-  description String?
-  published   Boolean  @default(false)
-  view_p      Int      @default(0)
-  authorId    String
-  author      User     @relation(fields: [authorId], references: [id])
-
-  @@map("post")
-}
-
 model Account {
   id                String  @id @default(cuid())
   userId            String
@@ -76,6 +61,37 @@ model Image {
   @@map("image")
 }
 
+model Post {
+  id          String     @id @default(cuid())
+  title       String
+  createdAt   DateTime   @default(now())
+  img_name    String?
+  img_dataId  String?
+  img_data    PostMedia? @relation(fields: [img_dataId], references: [id])
+  description String?
+  published   Boolean    @default(false)
+  view_p      Int        @default(0)
+  authorId    String
+  author      User       @relation(fields: [authorId], references: [id])
+
+  @@map("post")
+}
+
+model PostMedia {
+  id           String  @id @default(cuid())
+  publicId     String  @unique
+  format       String?
+  userId       String
+  url          String
+  thumbnailUrl String?
+  duration     Float?
+  version      Int
+  user         User    @relation(fields: [userId], references: [id])
+  posts        Post[]
+
+  @@map("postMedia")
+}
+
 model Message {
   id        String   @id @default(cuid())
   content   String
@@ -88,19 +104,20 @@ model Message {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model User {
-  id            String    @id @default(cuid())
-  name          String?   @unique
-  email         String?   @unique
+  id            String      @id @default(cuid())
+  name          String?     @unique
+  email         String?     @unique
   password      String?
   emailVerified DateTime?
   image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
   accounts      Account[]
   customImage   Image?
   posts         Post[]
   sessions      Session[]
   messages      Message[]
+  postMedia     PostMedia[]
 
   @@map("user")
 }
