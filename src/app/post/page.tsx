@@ -1,6 +1,7 @@
 'use client';
 
 import { Input } from '@/components/ui/Input';
+import Image from 'next/image';
 import React from 'react';
 
 export default function Page() {
@@ -8,7 +9,7 @@ export default function Page() {
 	const [description, setDescription] = React.useState('');
 	const [imgName, setImgName] = React.useState('');
 	const [error, setError] = React.useState<ErrorApi>();
-	const [posts, setPosts] = React.useState<NullAble<PostsGet[]>>([]);
+	const [posts, setPosts] = React.useState<NullAble<PostsGet<ImgData>[]>>([]);
 	const [file, setFile] = React.useState<File | undefined>(undefined);
 
 	React.useEffect(() => {
@@ -16,19 +17,20 @@ export default function Page() {
 			const response = await fetch('/api/posts', {
 				method: 'GET',
 			});
-			const postsData = (await response.json()) as PostsGet[];
+			const postsData = (await response.json()) as PostsGet<ImgData>[];
 			return setPosts(postsData ?? null);
 		}
 		handleGet();
+		console.log(posts);
 	}, []);
 
 	async function handleSubmit(e: React.MouseEvent) {
 		e.preventDefault();
 
 		const formData = new FormData();
-		// if (file) {
-		// 	formData.append('image', file);
-		// }
+		if (file) {
+			formData.append('image', file);
+		}
 		formData.append('title', title);
 		formData.append('description', description);
 		formData.append('img_name', imgName);
@@ -97,7 +99,7 @@ export default function Page() {
 					name="imageData"
 					type="file"
 					onChange={(e) => {
-						// if (e.target.files?.[0]) setFile(e.target.files[0]);
+						if (e.target.files?.[0]) setFile(e.target.files[0]);
 					}}
 				/>
 			</label>
@@ -115,14 +117,28 @@ export default function Page() {
 			)}
 			<button onClick={handleSubmit}>Buttao</button>
 			<div>
-				{/*{posts?.length !== 0 &&
+				{error && (
+					<div>
+						<p>{error.error}</p>
+						<p>{error.message}</p>
+					</div>
+				)}
+				{posts?.length !== 0 &&
 					posts?.map((item, index) => {
 						return (
 							<div key={index}>
 								<p>{item.title}</p>
 								<p>{item.description}</p>
 								<p>{item.img_name}</p>
-								<p>{item.img_data}</p>
+								{item.img_data && (
+									<Image
+										alt="user profile"
+										src={item.img_data.url}
+										width={400}
+										height={400}
+										loading="lazy"
+									/>
+								)}
 								<p>{item.view_p}</p>
 								<p>{item.published}</p>
 								<p>
@@ -134,9 +150,10 @@ export default function Page() {
 										minute: '2-digit',
 									})}
 								</p>
+								<p>{item.author.name}</p>
 							</div>
 						);
-					})}*/}
+					})}
 			</div>
 		</form>
 	);

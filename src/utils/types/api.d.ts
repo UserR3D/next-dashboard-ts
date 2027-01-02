@@ -32,12 +32,27 @@ interface ChatMessage {
 	createdAt: string;
 }
 
-interface PostsGet {
-	createdAt: Date;
+interface PostsGet<T> {
+	id: string;
 	title: string;
-	description: string;
+	createdAt: Date;
 	img_name: string | null;
-	img_data: string | null;
+	img_data: T;
+	img_dataId: string | null;
+	description: string;
 	published: boolean;
 	view_p: number;
+	authorId: string;
+	author: { name: string };
+}
+
+interface ImgData {
+	id: string;
+	publicId: string;
+	format: string;
+	userId: string;
+	url: string;
+	thumbnailUrl: string;
+	duration: string | null;
+	version: number;
 }
